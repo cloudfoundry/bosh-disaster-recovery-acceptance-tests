@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	code.cloudfoundry.org/credhub-cli v0.0.0-20261207140233-f28521a85e19
-	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/ginkgo/v2 v2.37.0
 	github.com/onsi/gomega v1.45.0
 )
 
