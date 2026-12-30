@@ -6,6 +6,25 @@
 
 ### Maintenance
 
+## 2.40.5
+
+### Fixes
+- `--coverpkg` resolves `.`, `..` and paths that start with `../` from the directory you run `ginkgo` in, as it already did for `./` and as `go test` does.  `--coverpkg=.` used to measure each suite's own package: use `--cover` for that.  Thanks @eduardo-afonsojr! (#1736, #1738)
+- `--teamcity-report` creates the report's directory when it does not exist, as the other report flags do, instead of failing the run and losing the report.  Thanks @Mohanad49! (#1740, #1741)
+- A `DescribeTable` with no body function now says so, with its location, instead of panicking.  That includes a table with no entries, which used to pass silently.  Thanks @eduardo-afonsojr! (#1737, #1739)
+- `PDescribe` and other pending containers with no body function now give the same error as `Describe`, instead of a misleading panic.
+
+### Maintenance
+- Ginkgo requires Gomega v1.47.6 or later, tparse v0.20.1 or later, and a newer `google/pprof`.
+
+## 2.40.4
+
+### Fixes
+- `ginkgo -fd` marks specs that time out, are interrupted or abort the suite as `(FAILED)`.  Thanks @eduardo-afonsojr! (#1730, #1733)
+- `ginkgo -fd` lists the failures at the end of the suite, as its docs say, with where and why each one failed.  That includes a failed `BeforeSuite`.
+- The JUnit report counts a spec that aborts the suite in `failures`, to match the `<failure>` element it writes.  Thanks @eduardo-afonsojr! (#1731, #1734)
+- `ginkgo bootstrap` and `ginkgo generate` write legal Go names in folders such as `yaml.v3`.  Thanks @eduardo-afonsojr! (#1732, #1735)
+
 ## 2.40.3
 
 ### Fixes
